@@ -1,7 +1,7 @@
 import { THEMES_AREA } from '@hermes/plugin-sdk'
 
 const ID = 'macline'
-const VERSION = '0.7.0'
+const VERSION = '0.7.1'
 
 const typography = {
   fontSans: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
@@ -166,9 +166,13 @@ const css = `
 :root[data-hermes-theme^="macline"] .composer-human-message:not([data-hud-shell] *) :is(a, code) {
   color: inherit;
 }
+/* Keep the row full width and right-align the bubble itself. Shrinking the row made the bubble's
+   78% cap a share of its own text width, so short words like "push" wrapped onto two lines. */
 :root[data-hermes-theme^="macline"] [data-slot="aui_user-message-root"]:not([data-hud-shell] *) {
-  display: flex; flex-direction: column; align-items: flex-end;
+  display: flex; flex-direction: column; align-items: stretch;
 }
+:root[data-hermes-theme^="macline"] [data-slot="aui_user-bubble-actions"]:not([data-hud-shell] *) { width: 100% !important; max-width: none !important; }
+
 :root[data-hermes-theme^="macline"] [data-slot="aui_assistant-message-content"]:not([data-hud-shell] *) > .aui-md {
   width: fit-content;
   max-width: min(82%, 40rem);

@@ -16,7 +16,7 @@ A clean macOS-style theme for [Hermes Agent](https://hermes-agent.nousresearch.c
 - Settings pages as grouped cards, like macOS System Settings.
 - A short colour fade when you switch between light and dark.
 - The "Ask anything" hint hides on your first keystroke.
-- Small "Macline <version>" label under the app name.
+- Small "Macline" and version label under the app name.
 
 ## Install
 
