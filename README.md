@@ -1,4 +1,4 @@
-# Macline
+# Macline Hermes Theme OSX
 
 A clean macOS-style theme for [Hermes Agent](https://hermes-agent.nousresearch.com) Desktop. Light and dark, flat backgrounds, system type and spacing, grey chat bubbles.
 
