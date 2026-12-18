@@ -15,6 +15,7 @@ A clean macOS-style theme for [Hermes Agent](https://hermes-agent.nousresearch.c
 - Flat code blocks and tables with hairline borders.
 - Settings pages as grouped cards, like macOS System Settings.
 - A short colour fade when you switch between light and dark.
+- Long runs of agent steps fold into one "N steps" line showing only the latest step. Click it to open the full list.
 - The "Ask anything" hint hides on your first keystroke.
 - Small "Macline" and version label under the app name.
 
@@ -65,6 +66,7 @@ It does not change avatars, model icons from other plugins, or the app layout.
 
 ## Changelog
 
+- **0.7.2**: agent step runs fold into a "N steps" accordion.
 - **0.7.1**: short messages like "ok" no longer wrap one word over two lines.
 - **0.7.0**: six accent colours, flat code blocks and tables, Settings cards, light/dark fade.
 - **0.6.5**: first public release.

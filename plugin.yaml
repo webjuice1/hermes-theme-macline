@@ -1,6 +1,6 @@
 name: macline
 label: Macline
-version: 0.7.1
+version: 0.7.2
 manifest_version: 2
 api_version: 1
 description: "Clean macOS-style light and dark themes for Hermes Desktop."

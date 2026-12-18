@@ -1,7 +1,7 @@
 import { THEMES_AREA } from '@hermes/plugin-sdk'
 
 const ID = 'macline'
-const VERSION = '0.7.1'
+const VERSION = '0.7.2'
 
 const typography = {
   fontSans: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
@@ -636,6 +636,17 @@ const css = `
   transition: background-color .18s ease, color .18s ease, border-color .18s ease, fill .18s ease, stroke .18s ease, box-shadow .18s ease !important;
 }
 @media (prefers-reduced-motion: reduce) { :root[data-macline-fade] *, :root[data-macline-fade] *::before, :root[data-macline-fade] *::after { transition: none !important; } }
+/* Tool activity accordion: a run of 3+ steps shows one "N steps" line and only the latest step.
+   Click the line to open the full list. Plain child selectors, no :has(), so typing stays fast. */
+:root[data-hermes-theme^="macline"] [data-tool-group]:not([data-tool-count="1"]):not([data-tool-count="2"])::before {
+  content: attr(data-tool-count) " steps"; display: block; cursor: default;
+  height: 20px; line-height: 20px; padding-left: 16px; font-size: 12px; font-weight: 500;
+  color: var(--macline-ink-2, rgb(128 128 128)); background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%238E8E93' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") 0 50% / 12px 12px no-repeat;
+  user-select: none;
+}
+:root[data-hermes-theme^="macline"] [data-tool-group]:not([data-tool-count="1"]):not([data-tool-count="2"])[data-macline-open]::before { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238E8E93' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"); }
+:root[data-hermes-theme^="macline"] [data-tool-group]:not([data-tool-count="1"]):not([data-tool-count="2"]):not([data-macline-open]) > [data-slot="tool-drawer-body"] > [data-slot="tool-drawer-inner"] > [data-tool-steps] > :not(:last-child) { display: none !important; }
+:root[data-hermes-theme^="macline"] [data-tool-group]:not([data-tool-count="1"]):not([data-tool-count="2"]) > [data-slot="tool-drawer-body"] > [data-slot="tool-drawer-inner"] > [data-tool-steps] { padding-left: 16px; }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-hermes-theme^="macline"] .composer-human-message { background: var(--macline-bub-me) !important; }
 }
@@ -722,6 +733,21 @@ function modeFade() {
   return () => { mo.disconnect(); clearTimeout(timer); root.removeAttribute('data-macline-fade') }
 }
 
+// Tool accordion toggle: a click on the "N steps" line (the group's first 20px) opens or closes that run.
+// One click listener on the document, matched with closest(); no DOM observers.
+function toolAccordion() {
+  const onClick = e => {
+    const t = e.target
+    if (!(t instanceof Element) || !t.matches('[data-tool-group]')) return
+    if (!document.documentElement.getAttribute('data-hermes-theme')?.startsWith('macline')) return
+    if (e.clientY - t.getBoundingClientRect().top > 22) return
+    if (t.hasAttribute('data-macline-open')) t.removeAttribute('data-macline-open')
+    else t.setAttribute('data-macline-open', '')
+  }
+  document.addEventListener('click', onClick)
+  return () => document.removeEventListener('click', onClick)
+}
+
 export default {
   id: ID,
   name: 'Macline',
@@ -736,5 +762,6 @@ export default {
     ctx.onDispose(() => style.remove())
     ctx.onDispose(instantComposerHint(ctx))
     ctx.onDispose(modeFade())
+    ctx.onDispose(toolAccordion())
   }
 }
