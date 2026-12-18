@@ -18,16 +18,28 @@ A clean macOS-style theme for [Hermes Agent](https://hermes-agent.nousresearch.c
 - The "Ask anything" hint hides on your first keystroke.
 - Small "Macline" and version label under the app name.
 
+## Requirements
+
+- Hermes Agent Desktop 1.0.7 or newer.
+- Built and tested on macOS. Windows and Linux should work, with the system font in place of SF Pro.
+
 ## Install
+
+Run this in Terminal on the computer where the Hermes Desktop app runs:
 
 ```bash
 hermes plugins install webjuice1/hermes-theme-macline
 hermes plugins enable macline
 ```
 
-Then open Hermes Desktop, go to **Settings > Appearance** and pick any **Macline** theme. Use **Reload desktop plugins** from the command palette if it does not show up.
+## How to use
 
-If your Desktop app connects to Hermes on another machine, run the install on the machine where the Desktop app runs. Desktop themes load from that machine.
+1. Open Hermes Desktop.
+2. Go to **Settings > Appearance**.
+3. Pick a theme: **Macline** for the blue accent, or Purple, Pink, Orange, Green, Graphite or Mono.
+4. Under **Color Mode**, pick Light, Dark or System. Every Macline theme supports both.
+
+To change the accent later, pick another Macline theme. Your chats and settings are not touched.
 
 ## Update or remove
 
@@ -38,12 +50,25 @@ hermes plugins remove macline
 
 Pick another theme in Appearance to switch back without removing anything.
 
-## Notes
+## Troubleshooting
 
-- Built and tested on Hermes Desktop 1.0.7 on macOS. The theme restyles the app with CSS, so a large Desktop update can shift things. Open an issue with a screenshot if something looks off.
-- If you also run the `monograph` plugin, Macline feeds it matching colours so both modes stay readable.
-- The theme does not change avatars, model icons from other plugins, or the app layout.
+- **Macline is not in the theme list.** Restart Hermes Desktop, or go to **Connections > Plugins** and use **Reload local plugins**.
+- **Your Desktop app connects to Hermes on another machine.** Desktop themes load from the computer running the app, not the server. Install it on the computer you look at.
+- **Something looks off after a Hermes update.** The theme restyles the app with CSS, so a large Desktop update can shift things. Run `hermes plugins update macline`. If it still looks wrong, open an issue with a screenshot and your Hermes version (`hermes --version`).
+- **You also use the `monograph` plugin.** Macline feeds it matching colours, so light and dark both stay readable.
+
+## Privacy
+
+The theme is CSS plus a few lines of script that watch the chat box and the light/dark switch. It makes no network requests and never reads or sends your chats, agents, keys or settings.
+
+It does not change avatars, model icons from other plugins, or the app layout.
+
+## Changelog
+
+- **0.7.1**: short messages like "ok" no longer wrap one word over two lines.
+- **0.7.0**: six accent colours, flat code blocks and tables, Settings cards, light/dark fade.
+- **0.6.5**: first public release.
 
 ## License
 
-MIT
+MIT. Made by [webjuice1](https://github.com/webjuice1).
