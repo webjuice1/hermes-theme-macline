@@ -7,11 +7,14 @@ A clean macOS-style theme for [Hermes Agent](https://hermes-agent.nousresearch.c
 
 ## What you get
 
-- Two themes in the Appearance picker: **Macline** (blue accent) and **Macline Mono** (no colour accent).
+- Seven themes in the Appearance picker: **Macline** (blue), **Purple**, **Pink**, **Orange**, **Green**, **Graphite**, and **Mono** (no colour accent). Each works in light and dark.
 - Pure black dark mode, white and light grey light mode. No artwork, noise or wallpaper showing through.
 - macOS metrics: 13px text, 28px list rows, 11px section headers, 6px corners, hairline separators.
 - Grey chat bubbles: yours on the right, replies on the left.
 - Thin line icons in the menu.
+- Flat code blocks and tables with hairline borders.
+- Settings pages as grouped cards, like macOS System Settings.
+- A short colour fade when you switch between light and dark.
 - The "Ask anything" hint hides on your first keystroke.
 - Small "Macline <version>" label under the app name.
 
@@ -22,7 +25,7 @@ hermes plugins install webjuice1/hermes-theme-macline
 hermes plugins enable macline
 ```
 
-Then open Hermes Desktop, go to **Settings > Appearance** and pick **Macline** or **Macline Mono**. Use **Reload desktop plugins** from the command palette if it does not show up.
+Then open Hermes Desktop, go to **Settings > Appearance** and pick any **Macline** theme. Use **Reload desktop plugins** from the command palette if it does not show up.
 
 If your Desktop app connects to Hermes on another machine, run the install on the machine where the Desktop app runs. Desktop themes load from that machine.
 

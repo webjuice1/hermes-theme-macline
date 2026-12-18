@@ -1,7 +1,7 @@
 import { THEMES_AREA } from '@hermes/plugin-sdk'
 
 const ID = 'macline'
-const VERSION = '0.6.5'
+const VERSION = '0.7.0'
 
 const typography = {
   fontSans: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
@@ -54,6 +54,46 @@ const THEMES = [
     typography,
     colors: { ...light, ...accent('#1D1D1F', '#FFFFFF', '#EDEDF0', '#1D1D1F') },
     darkColors: { ...dark, ...accent('#F5F5F7', '#1C1C1E', '#333336', '#F5F5F7') }
+  },
+  {
+    name: 'macline-purple',
+    label: 'Macline Purple',
+    description: 'Clean macOS look with a purple accent',
+    typography,
+    colors: { ...light, ...accent('#8E44C8', '#FFFFFF', '#F1E9F8', '#8E3FC2') },
+    darkColors: { ...dark, ...accent('#BF5AF2', '#FFFFFF', '#351944', '#DCA4F8') }
+  },
+  {
+    name: 'macline-pink',
+    label: 'Macline Pink',
+    description: 'Clean macOS look with a pink accent',
+    typography,
+    colors: { ...light, ...accent('#D30F45', '#FFFFFF', '#FAE2E9', '#C8264A') },
+    darkColors: { ...dark, ...accent('#FF375F', '#FFFFFF', '#470F1B', '#FF91A7') }
+  },
+  {
+    name: 'macline-orange',
+    label: 'Macline Orange',
+    description: 'Clean macOS look with a orange accent',
+    typography,
+    colors: { ...light, ...accent('#C25E00', '#FFFFFF', '#F8ECE0', '#B35F00') },
+    darkColors: { ...dark, ...accent('#FF9F0A', '#FFFFFF', '#472D03', '#FFCA78') }
+  },
+  {
+    name: 'macline-green',
+    label: 'Macline Green',
+    description: 'Clean macOS look with a green accent',
+    typography,
+    colors: { ...light, ...accent('#248A3D', '#FFFFFF', '#E5F1E8', '#248A3D') },
+    darkColors: { ...dark, ...accent('#30D158', '#FFFFFF', '#0D3B19', '#8DE6A3') }
+  },
+  {
+    name: 'macline-graphite',
+    label: 'Macline Graphite',
+    description: 'Clean macOS look with a graphite accent',
+    typography,
+    colors: { ...light, ...accent('#6E6E73', '#FFFFFF', '#EEEEEE', '#58585D') },
+    darkColors: { ...dark, ...accent('#98989D', '#FFFFFF', '#2B2B2C', '#C6C6C9') }
   }
 ]
 
@@ -533,6 +573,65 @@ const css = `
 :root[data-hermes-theme^="macline"] :is(.portal-composer-send, .portal-composer-stop, .portal-composer-talk) { background: var(--macline-active) !important; color: #fff !important; }
 :root[data-hermes-theme^="macline"] :is(.portal-composer-send, .portal-composer-stop, .portal-composer-talk):hover { filter: brightness(1.08); }
 :root[data-hermes-theme="macline-mono"][data-hermes-mode="dark"] :is(.portal-composer-send, .portal-composer-stop, .portal-composer-talk) { color: #1C1C1E !important; }
+/* Accent variants: same theme, different system accent */
+:root[data-shell][data-hermes-theme="macline-purple"] { --macline-accent: #8E44C8; --macline-active: #8E3FC2; }
+:root.dark[data-shell][data-hermes-theme="macline-purple"], :root[data-shell][data-hermes-theme="macline-purple"][data-hermes-mode="dark"] { --macline-accent: #BF5AF2; --macline-active: #8A3FC0; }
+:root[data-shell][data-hermes-theme="macline-pink"] { --macline-accent: #D30F45; --macline-active: #C8264A; }
+:root.dark[data-shell][data-hermes-theme="macline-pink"], :root[data-shell][data-hermes-theme="macline-pink"][data-hermes-mode="dark"] { --macline-accent: #FF375F; --macline-active: #C42A4C; }
+:root[data-shell][data-hermes-theme="macline-orange"] { --macline-accent: #C25E00; --macline-active: #B35F00; }
+:root.dark[data-shell][data-hermes-theme="macline-orange"], :root[data-shell][data-hermes-theme="macline-orange"][data-hermes-mode="dark"] { --macline-accent: #FF9F0A; --macline-active: #B05E00; }
+:root[data-shell][data-hermes-theme="macline-green"] { --macline-accent: #248A3D; --macline-active: #248A3D; }
+:root.dark[data-shell][data-hermes-theme="macline-green"], :root[data-shell][data-hermes-theme="macline-green"][data-hermes-mode="dark"] { --macline-accent: #30D158; --macline-active: #1F7F38; }
+:root[data-shell][data-hermes-theme="macline-graphite"] { --macline-accent: #6E6E73; --macline-active: #58585D; }
+:root.dark[data-shell][data-hermes-theme="macline-graphite"], :root[data-shell][data-hermes-theme="macline-graphite"][data-hermes-mode="dark"] { --macline-accent: #98989D; --macline-active: #5A5A5F; }
+/* Code blocks: a quiet inset panel inside the reply bubble */
+:root[data-hermes-theme^="macline"] { --macline-code-bg: #FFFFFF; --macline-code-rim: rgb(0 0 0 / .08); --macline-table-head: rgb(0 0 0 / .035); }
+:root[data-hermes-theme^="macline"][data-hermes-mode="dark"], :root.dark[data-hermes-theme^="macline"] { --macline-code-bg: #121212; --macline-code-rim: rgb(255 255 255 / .08); --macline-table-head: rgb(255 255 255 / .04); }
+:root[data-hermes-theme^="macline"] [data-slot="aui_assistant-message-content"] .aui-md [data-slot="code-card"] {
+  background: var(--macline-code-bg) !important; --expandable-fade-from: var(--macline-code-bg);
+  box-shadow: inset 0 0 0 .5px var(--macline-code-rim) !important; border-radius: 8px !important; margin-block: .5rem !important;
+}
+:root[data-hermes-theme^="macline"] [data-slot="aui_assistant-message-content"] .aui-md [data-slot="code-card"][data-streaming="true"] { animation: none !important; }
+:root[data-hermes-theme^="macline"] .aui-md [data-slot="code-card-body"] { font-size: 12px !important; line-height: 1.5 !important; }
+:root[data-hermes-theme^="macline"] .aui-md [data-slot="code-card-body"] pre { padding: 8px 12px !important; background: transparent !important; border: 0 !important; margin: 0 !important; }
+/* Tables: hairline grid, tinted header, macOS list type */
+:root[data-hermes-theme^="macline"] [data-slot="aui_assistant-message-content"] .aui-md .aui-md-table {
+  border: 0 !important; border-radius: 8px !important; box-shadow: inset 0 0 0 .5px var(--macline-sep, rgb(128 128 128 / .2)); background: var(--macline-code-bg);
+}
+:root[data-hermes-theme^="macline"] .aui-md .aui-md-table table { border-collapse: collapse !important; width: 100%; font-size: 12.5px !important; line-height: 1.4 !important; }
+:root[data-hermes-theme^="macline"] .aui-md .aui-md-table :is(th, td) { padding: 6px 10px !important; border: 0 !important; text-align: start; vertical-align: top; }
+:root[data-hermes-theme^="macline"] .aui-md .aui-md-table thead th { background: var(--macline-table-head) !important; font-weight: 600 !important; color: var(--macline-ink-2) !important; font-size: 11px !important; }
+:root[data-hermes-theme^="macline"] .aui-md .aui-md-table thead { border-bottom: .5px solid var(--macline-sep) !important; }
+:root[data-hermes-theme^="macline"] .aui-md .aui-md-table tbody tr + tr td { border-top: .5px solid var(--macline-sep) !important; }
+/* Settings: grouped cards like System Settings, flat fields, hairline dividers */
+:root[data-shell][data-hermes-theme^="macline"] {
+  --portal-surface-card: #F5F5F7 !important; --portal-settings-card: #F5F5F7 !important; --portal-surface-card-inline: #F5F5F7 !important;
+  --portal-surface-field: #FFFFFF !important; --portal-stroke-field: rgb(0 0 0 / .12) !important;
+  --portal-surface-control: rgb(0 0 0 / .05) !important; --portal-stroke-control: rgb(0 0 0 / .1) !important;
+  --portal-stroke-divider: rgb(0 0 0 / .08) !important; --portal-stroke-hairline: rgb(0 0 0 / .08) !important;
+  --portal-surface-control-toggled: var(--macline-active) !important; --portal-surface-keycap: rgb(0 0 0 / .05) !important;
+}
+:root.dark[data-shell][data-hermes-theme^="macline"], :root[data-shell][data-hermes-theme^="macline"][data-hermes-mode="dark"] {
+  --portal-surface-card: #1C1C1E !important; --portal-settings-card: #1C1C1E !important; --portal-surface-card-inline: #1C1C1E !important;
+  --portal-surface-field: #2C2C2E !important; --portal-stroke-field: rgb(255 255 255 / .1) !important;
+  --portal-surface-control: rgb(255 255 255 / .08) !important; --portal-stroke-control: rgb(255 255 255 / .1) !important;
+  --portal-stroke-divider: rgb(255 255 255 / .08) !important; --portal-stroke-hairline: rgb(255 255 255 / .08) !important;
+  --portal-surface-keycap: rgb(255 255 255 / .08) !important;
+}
+:root[data-hermes-theme^="macline"] .global-settings-card { border-radius: 10px !important; border: 0 !important; box-shadow: none !important; }
+:root[data-hermes-theme^="macline"] .global-settings-card [data-slot="settings-row"] + [data-slot="settings-row"], :root[data-hermes-theme^="macline"] .global-settings-card > div + div { border-top-width: .5px !important; }
+:root[data-hermes-theme^="macline"] :is(.global-settings-card, .global-settings-disclosure-body) [data-slot="settings-row"] > div > div:first-child > div:first-child { font-size: 13px !important; font-weight: 400 !important; }
+:root[data-hermes-theme^="macline"] :is(.global-settings-card, .global-settings-disclosure-body) [data-slot="settings-row"] > div > div:first-child > div:nth-child(n + 2) { font-size: 11px !important; color: var(--macline-ink-2) !important; }
+:root[data-hermes-theme^="macline"] .global-settings-disclosure { border-radius: 10px !important; border: 0 !important; background: var(--portal-settings-card) !important; }
+:root[data-hermes-theme^="macline"] .global-settings-disclosure-title { font-size: 13px !important; font-weight: 400 !important; }
+:root[data-hermes-theme^="macline"] .global-settings-disclosure-description { font-size: 11px !important; color: var(--macline-ink-2) !important; }
+:root[data-hermes-theme^="macline"] .portal-settings-tab { font-size: 13px !important; }
+:root[data-hermes-theme^="macline"] .portal-settings-tab[aria-selected="true"] { border-bottom-color: var(--macline-active) !important; font-weight: 500 !important; }
+/* Light/dark switch: a short cross-fade, only while the switch happens */
+:root[data-macline-fade] *, :root[data-macline-fade] *::before, :root[data-macline-fade] *::after {
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease, fill .18s ease, stroke .18s ease, box-shadow .18s ease !important;
+}
+@media (prefers-reduced-motion: reduce) { :root[data-macline-fade] *, :root[data-macline-fade] *::before, :root[data-macline-fade] *::after { transition: none !important; } }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-hermes-theme^="macline"] .composer-human-message { background: var(--macline-bub-me) !important; }
 }
@@ -599,11 +698,31 @@ function instantComposerHint(ctx) {
   }
 }
 
+// Cross-fade colours when the theme or light/dark mode changes. Watches only the root element's
+// own attributes, and turns the transition rule on for a moment so it costs nothing otherwise.
+function modeFade() {
+  const root = document.documentElement
+  const key = () => [root.className, root.getAttribute('data-hermes-mode'), root.getAttribute('data-hermes-theme')].join('|')
+  let last = key()
+  let timer = 0
+  const mo = new MutationObserver(() => {
+    const now = key()
+    if (now === last) return
+    last = now
+    if (!root.getAttribute('data-hermes-theme')?.startsWith('macline')) return
+    root.setAttribute('data-macline-fade', '')
+    clearTimeout(timer)
+    timer = setTimeout(() => root.removeAttribute('data-macline-fade'), 260)
+  })
+  mo.observe(root, { attributes: true, attributeFilter: ['class', 'data-hermes-mode', 'data-hermes-theme'] })
+  return () => { mo.disconnect(); clearTimeout(timer); root.removeAttribute('data-macline-fade') }
+}
+
 export default {
   id: ID,
   name: 'Macline',
   version: VERSION,
-  description: 'Clean macOS-style light and dark themes.',
+  description: 'Clean macOS-style light and dark themes with six accents.',
   register(ctx) {
     ctx.registerMany(THEMES.map(t => ({ id: t.name, area: THEMES_AREA, data: t })))
     const style = document.createElement('style')
@@ -612,5 +731,6 @@ export default {
     document.head.append(style)
     ctx.onDispose(() => style.remove())
     ctx.onDispose(instantComposerHint(ctx))
+    ctx.onDispose(modeFade())
   }
 }
