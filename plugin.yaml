@@ -1,0 +1,11 @@
+name: macline
+label: Macline
+version: 0.6.5
+manifest_version: 2
+api_version: 1
+description: "Clean macOS-style light and dark themes for Hermes Desktop."
+author: Webjuice
+license: MIT
+homepage: https://github.com/webjuice1/hermes-theme-macline
+tags: [desktop, themes, appearance, macos]
+requires_hermes: ">=0.21.3"
