@@ -1,7 +1,7 @@
 import { THEMES_AREA } from '@hermes/plugin-sdk'
 
 const ID = 'macline'
-const VERSION = '0.7.2'
+const VERSION = '0.8.2'
 
 const typography = {
   fontSans: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
@@ -94,6 +94,14 @@ const THEMES = [
     typography,
     colors: { ...light, ...accent('#6E6E73', '#FFFFFF', '#EEEEEE', '#58585D') },
     darkColors: { ...dark, ...accent('#98989D', '#FFFFFF', '#2B2B2C', '#C6C6C9') }
+  },
+  {
+    name: 'macline-grok',
+    label: 'Macline Grok',
+    description: 'Clean macOS look in soft charcoal with a warm amber accent',
+    typography,
+    colors: { ...light, ...accent('#9A5B1E', '#FFFFFF', '#F6EBDF', '#8A4F17') },
+    darkColors: { ...dark, ...accent('#936234', '#FFFFFF', '#2A2017', '#E0A56B') }
   }
 ]
 
@@ -333,6 +341,17 @@ const css = `
 :root[data-shell][data-hermes-theme^="macline"][data-hermes-mode="dark"] {
   --macline-side: #000000; --macline-main: #000000; --macline-raise: #1C1C1E; --macline-line: rgb(255 255 255 / .1);
 }
+/* Macline Grok: soft charcoal instead of pure black, amber user bubble. Colours read from Grok's
+   app pixels: sidebar #0E0E0E, chat #121212, replies/composer #1F1F1F, you #936234, text #F5F5F5. */
+:root[data-shell][data-hermes-theme="macline-grok"] { --macline-accent: #9A5B1E; --macline-bub-me: #9A5B1E; --macline-bub-me-fg: #FFFFFF; }
+:root.dark[data-shell][data-hermes-theme="macline-grok"],
+:root[data-shell][data-hermes-theme="macline-grok"][data-hermes-mode="dark"] {
+  --macline-side: #0E0E0E; --macline-main: #121212; --macline-raise: #1F1F1F; --macline-line: rgb(255 255 255 / .07);
+  --macline-canvas: #0E0E0E; --macline-stage: #121212; --macline-accent: #936234; --macline-ink-2: #AAAAAA;
+  --macline-bub-me: #936234; --macline-bub-me-fg: #F5F5F5;
+  --macline-bub-them: #1F1F1F; --macline-bub-them-fg: #F5F5F5; --macline-bub-them-rim: #262626;
+  --macline-card-open: #202020;
+}
 :root[data-shell][data-hermes-theme^="macline"] {
   --ui-bg-chrome: var(--macline-side) !important;
   --ui-bg-sidebar: var(--macline-side) !important;
@@ -546,6 +565,51 @@ const css = `
   --artwork-veil: var(--macline-main), var(--macline-main) !important;
 }
 :root[data-shell][data-hermes-theme^="macline"] :is(.discovery-artwork, .discovery-splash-layer) { background: var(--macline-main) !important; }
+/* 0.7.3 (Hermes 1.0.8): the art is one stack, --artwork-paint, repeated by every painter. Flatten the
+   stack itself, then paint each painter solid so no app update can leak the art or its grain again. */
+:root[data-shell][data-hermes-theme^="macline"],
+:root.dark[data-shell][data-hermes-theme^="macline"] {
+  --artwork-paint: linear-gradient(var(--macline-main), var(--macline-main)) !important;
+  --artwork-blend: normal !important;
+  --artwork-ink: linear-gradient(transparent) !important;
+  --artwork-angel-veil: linear-gradient(transparent) !important;
+}
+:root[data-shell][data-hermes-theme^="macline"] [data-contrib-shell] {
+  background: var(--macline-side, var(--macline-main)) !important;
+  background-image: none !important;
+  background-blend-mode: normal !important;
+}
+:root[data-shell][data-hermes-theme^="macline"] :is(
+  [data-overlay-surface][data-page-surface], [data-slot="page-toolbar"],
+  [data-slot="aui_sticky-prompt-edge"], [data-page-surface] .page-sidebar-panel
+),
+:root[data-shell][data-hermes-theme^="macline"] [data-slot="composer-dock"]::before,
+:root[data-shell][data-hermes-theme^="macline"] [data-tree-group]::after,
+:root[data-shell][data-hermes-theme^="macline"] [data-overlay-surface][data-page-surface]::after {
+  background: var(--macline-main) !important;
+  background-image: none !important;
+  background-blend-mode: normal !important;
+}
+/* ── 0.8.1 Macline Grok polish ──
+   1. Long user messages (over two lines, marked by longBubbles()) get a deeper amber so a pasted
+      notification doesn't read as a loud orange slab. Short ones keep Grok's #936234.
+   2. "Worked for" lines: Hermes' own and monograph's .mg-line share one quiet style, no hairline.
+   3. Tables blend into the reply bubble and size to their content.
+   4. No divider lines between panels; spacing separates them, like Grok. */
+:root[data-hermes-theme="macline-grok"] .composer-human-message[data-macline-long]:not([data-hud-shell] *) { background: #4A3320 !important; color: #F5F5F5 !important; --ui-text-primary: #F5F5F5; }
+:root[data-hermes-theme="macline-grok"][data-hermes-mode="light"] .composer-human-message[data-macline-long]:not([data-hud-shell] *) { background: #F3E6D8 !important; color: #3B2410 !important; --ui-text-primary: #3B2410; }
+:root[data-hermes-theme="macline-grok"] .mg-line { border-bottom-color: transparent !important; font-size: 11px !important; color: var(--conversation-scaffold-text, rgb(255 255 255 / .55)) !important; }
+:root[data-hermes-theme="macline-grok"] [data-slot="aui_turn-work-summary"] [data-slot="disclosure-row-toggle"] { font-size: 11px; }
+:root[data-hermes-theme="macline-grok"] [data-slot="aui_assistant-message-content"] .aui-md .aui-md-table { background: transparent !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06) !important; width: max-content !important; max-width: 100% !important; }
+:root[data-hermes-theme="macline-grok"][data-hermes-mode="light"] [data-slot="aui_assistant-message-content"] .aui-md .aui-md-table { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .07) !important; }
+:root[data-hermes-theme="macline-grok"] .aui-md .aui-md-table table { width: auto !important; }
+:root[data-hermes-theme="macline-grok"] .aui-md .aui-md-table :is(th, td) { padding: 6px 14px 6px 10px !important; }
+:root[data-hermes-theme="macline-grok"] [role="separator"][data-sash-overlap]::after,
+:root[data-hermes-theme="macline-grok"] [data-slot="global-nav-resize-handle"]::after { background: transparent !important; }
+:root[data-hermes-theme="macline-grok"] [data-slot="layout-tree"] { border-color: transparent !important; }
+/* Chat Backdrop (Settings > Appearance): a statue engraving (ds-assets/filler-bg0.jpg) laid over the
+   chat at 2.5% in difference mode. On black it reads as faint lines and grain. Macline drops it. */
+:root[data-hermes-theme^="macline"] img[src*="filler-bg"] { display: none !important; }
 /* Opaque window: glass mode lets the desktop wallpaper bleed through the chat. Macline paints solid. */
 :root[data-hermes-theme^="macline"] { --translucency-glass-keep: 100% !important; }
 :root[data-hermes-theme^="macline"] body,
@@ -572,6 +636,9 @@ const css = `
 :root.dark[data-shell][data-hermes-theme="macline"], :root[data-shell][data-hermes-theme="macline"][data-hermes-mode="dark"] { --macline-active: #1D64D8; }
 :root[data-shell][data-hermes-theme="macline-mono"] { --macline-active: var(--macline-accent); }
 :root[data-shell][data-hermes-theme^="macline"] { --macline-row-sel: var(--macline-active) !important; }
+/* Macline Grok: amber for the active menu item and send button; the open chat gets Grok's grey pill (#202020) */
+:root[data-shell][data-hermes-theme="macline-grok"] { --macline-active: #9A5B1E; --macline-row-sel: rgb(0 0 0 / .07) !important; --macline-row-sel-ink: #1D1D1F !important; }
+:root.dark[data-shell][data-hermes-theme="macline-grok"], :root[data-shell][data-hermes-theme="macline-grok"][data-hermes-mode="dark"] { --macline-active: #936234; --macline-row-sel: #202020 !important; --macline-row-sel-ink: #FFFFFF !important; }
 :root[data-hermes-theme^="macline"] .portal-nav-row[aria-current], :root[data-hermes-theme^="macline"] .portal-nav-row[data-active], :root[data-hermes-theme^="macline"] .portal-nav-row[data-state="active"] { background: var(--macline-active) !important; color: var(--macline-row-sel-ink, #fff) !important; }
 :root[data-hermes-theme^="macline"] .portal-nav-row[aria-current] :is(span, .portal-nav-row-icon), :root[data-hermes-theme^="macline"] .portal-nav-row[data-active] :is(span, .portal-nav-row-icon) { color: var(--macline-row-sel-ink, #fff) !important; }
 :root[data-hermes-theme^="macline"] :is(.portal-composer-send, .portal-composer-stop, .portal-composer-talk) { background: var(--macline-active) !important; color: #fff !important; }
@@ -735,6 +802,24 @@ function modeFade() {
 
 // Tool accordion toggle: a click on the "N steps" line (the group's first 20px) opens or closes that run.
 // One click listener on the document, matched with closest(); no DOM observers.
+/* Marks user bubbles taller than two lines (Macline Grok tints them deeper). ResizeObserver only:
+   no layout reads on the main thread, and a 1.5s scan finds new bubbles without a DOM observer. */
+function longBubbles() {
+  const ro = new ResizeObserver(entries => {
+    for (const e of entries) {
+      const long = e.contentRect.height > 60
+      if (long !== e.target.hasAttribute('data-macline-long')) e.target.toggleAttribute('data-macline-long', long)
+    }
+  })
+  const scan = () => {
+    if (document.documentElement.getAttribute('data-hermes-theme') !== 'macline-grok') return
+    for (const el of document.querySelectorAll('.composer-human-message:not([data-macline-seen])')) { el.setAttribute('data-macline-seen', ''); ro.observe(el) }
+  }
+  scan()
+  const id = setInterval(scan, 1500)
+  return () => { clearInterval(id); ro.disconnect() }
+}
+
 function toolAccordion() {
   const onClick = e => {
     const t = e.target
@@ -763,5 +848,6 @@ export default {
     ctx.onDispose(instantComposerHint(ctx))
     ctx.onDispose(modeFade())
     ctx.onDispose(toolAccordion())
+    ctx.onDispose(longBubbles())
   }
 }
